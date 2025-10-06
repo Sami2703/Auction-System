@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Auction Activity</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .winner { font-size: 20px; font-weight: bold; color: green; }
+    pre { background: #f4f4f4; padding: 10px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>🔥 Auction Activity (Live)</h1>
+  <div id="auction"></div>
+  <div id="winner" class="winner"></div>
+
+  <script>
+    async function fetchAuction() {
+      try {
+        const res = await fetch("/activity-json");
+        const data = await res.json();
+        document.getElementById("auction").innerHTML =
+          "<pre>" + JSON.stringify(data, null, 2) + "</pre>";
+        if (data.timeLeft === 0 && data.winner) {
+        document.getElementById("winner").textContent =
+          "🏆 Winner: " + data.winner;
+        }
+      } catch (err) {
+        console.error("Error fetching auction:", err);
+      }
+    }
+
+    // fetch every 1 second
+    fetchAuction();
+    setInterval(fetchAuction, 1000);
+  </script>
+</body>
+</html>
